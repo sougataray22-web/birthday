@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Soumi 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Center Box */
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 40px 60px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(255,255,255,0.4);
+}
+
+/* Title */
+h1 {
+  font-size: 48px;
+  color: white;
+}
+
+/* Typing text */
+#message {
+  font-size: 24px;
+  margin-top: 15px;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Ending text */
+#ending {
+  position: absolute;
+  font-size: 40px;
+  color: white;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 2s ease;
+}
+
+.show {
+  opacity: 1 !important;
+  transform: scale(1.2) !important;
+}
+
+/* Heart */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: floatUp 8s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+/* Balloon */
+.balloon {
+  width: 50px;
+  height: 70px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -100px;
+  animation: floatBalloon linear infinite;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: white;
+  left: 50%;
+  top: 70px;
+}
+
+/* Animations */
+@keyframes floatUp {
+  0% {transform: translateY(0) rotate(45deg); opacity: 1;}
+  100% {transform: translateY(-120vh) rotate(45deg); opacity: 0;}
+}
+
+@keyframes floatBalloon {
+  0% {transform: translateY(0); opacity: 1;}
+  100% {transform: translateY(-120vh); opacity: 0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+  <h1>💖 Happy Birthday 💖</h1>
+  <div id="message"></div>
+</div>
+
+<div id="ending">💖 Stay Happy Soumi 💖</div>
+
+<script>
+
+/* Fixed Typing Message */
+const lines = [
+  "Dear Soumi",
+  "Happy Birthday to you ❤️",
+  "Wishing you lots of happiness, love and smiles always 💖"
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+
+function typing() {
+  if (lineIndex < lines.length) {
+    if (charIndex < lines[lineIndex].length) {
+      document.getElementById("message").innerHTML += lines[lineIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typing, 60);
+    } else {
+      document.getElementById("message").innerHTML += "<br>";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typing, 300);
+    }
+  }
+}
+
+typing();
+
+/* Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 300);
+
+/* Balloons */
+setInterval(() => {
+  const b = document.createElement("div");
+  b.className = "balloon";
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.background = `hsl(${Math.random()*360},70%,60%)`;
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 10000);
+}, 400);
+
+/* Ending after 10 sec */
+setTimeout(() => {
+  document.getElementById("mainBox").style.display = "none";
+  const end = document.getElementById("ending");
+  end.classList.add("show");
+}, 10000);
+
+</script>
+
+</body>
+</html>
